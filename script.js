@@ -400,9 +400,11 @@ renderRecipes();
   const endpointInput = document.getElementById("apiEndpoint");
   const status = document.getElementById("apiStatus");
   const findButton = document.getElementById("findBtn");
+
   endpointInput.value =
     localStorage.getItem("luqma-api-endpoint") ||
-    "http://localhost:3000/api/recipes";
+    "https://luqma-gemini-backend.onrender.com/api/recipes";
+
   document.getElementById("saveEndpoint").addEventListener("click", () => {
     const value = endpointInput.value.trim();
     if (value && !/^https?:\/\//i.test(value)) {
