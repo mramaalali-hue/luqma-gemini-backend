@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لقمة | وصفات من مطبخك</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app" data-sites-preview-theme>
+      <header class="nav">
+        <div class="logo">لُقمة<span>.</span></div>
+        <div class="nav-note">أفكار ألذ، بمكونات أبسط</div>
+      </header>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">✦ مساعد وصفات ذكي · AI</div>
+          <h1>وش نطبخ اليوم؟<br />خلّ المكونات تقترح عليك.</h1>
+          <p>
+            اكتب المكونات الموجودة عندك، وحدد الوقت ونوع الوجبة. اكتشف أفكاراً
+            تناسب مطبخك، بواجهة هادئة وشفافة وتجربة سهلة على كل الأجهزة.
+          </p>
+        </div>
+      </section>
+      <main class="content">
+        <section class="search-panel" aria-labelledby="searchTitle">
+          <h2 class="panel-title" id="searchTitle">وش موجود في ثلاجتك؟</h2>
+          <p class="panel-subtitle">
+            أضف حتى مكون واحد أو أكثر، وستحصل على اقتراحات متنوعة: وصفات
+            بالموجود عندك، وأفكار قريبة تحتاج مكونين إضافيين كحد أقصى.
+          </p>
+          <div class="ingredient-input-row">
+            <div class="input-wrap">
+              <input
+                id="ingredientInput"
+                type="text"
+                placeholder="مثال: بيض، طماطم، جبن..."
+                aria-label="اكتب مكوناً"
+              />
+            </div>
+            <button class="primary-btn" id="addBtn">+ أضف مكون</button>
+          </div>
+          <div class="chips" id="suggestions">
+            <button class="chip" data-ingredient="بيض">بيض</button
+            ><button class="chip" data-ingredient="دجاج">دجاج</button
+            ><button class="chip" data-ingredient="طماطم">طماطم</button
+            ><button class="chip" data-ingredient="أرز">أرز</button
+            ><button class="chip" data-ingredient="جبن">جبن</button
+            ><button class="chip" data-ingredient="بطاطس">بطاطس</button
+            ><button class="chip" data-ingredient="خبز">خبز</button
+            ><button class="chip" data-ingredient="مكرونة">مكرونة</button
+            ><button class="chip" data-ingredient="بصل">بصل</button
+            ><button class="chip" data-ingredient="ثوم">ثوم</button
+            ><button class="chip" data-ingredient="فلفل">فلفل</button
+            ><button class="chip" data-ingredient="تونة">تونة</button
+            ><button class="chip" data-ingredient="لحم مفروم">لحم مفروم</button
+            ><button class="chip" data-ingredient="عدس">عدس</button
+            ><button class="chip" data-ingredient="شوفان">شوفان</button
+            ><button class="chip" data-ingredient="حليب">حليب</button
+            ><button class="chip" data-ingredient="زبادي">زبادي</button
+            ><button class="chip" data-ingredient="ليمون">ليمون</button
+            ><button class="chip" data-ingredient="فطر">فطر</button
+            ><button class="chip" data-ingredient="كوسا">كوسا</button
+            ><button class="chip" data-ingredient="سبانخ">سبانخ</button>
+          </div>
+          <div class="ingredients" id="ingredients" aria-live="polite"></div>
+          <div class="filters">
+            <div class="filter">
+              <label for="mealType">نوع الوجبة</label
+              ><select id="mealType">
+                <option value="all">كل الوجبات</option>
+                <option value="breakfast">فطور</option>
+                <option value="lunch">غداء</option>
+                <option value="dinner">عشاء</option>
+                <option value="snack">وجبة خفيفة</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="timeLimit">الوقت المتاح</label
+              ><select id="timeLimit">
+                <option value="999">أي وقت</option>
+                <option value="15">15 دقيقة أو أقل</option>
+                <option value="30">30 دقيقة أو أقل</option>
+                <option value="45">45 دقيقة أو أقل</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="diet">تفضيلات الطعام</label
+              ><select id="diet">
+                <option value="all">بدون تفضيل</option>
+                <option value="vegetarian">نباتي</option>
+                <option value="highprotein">غني بالبروتين</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-action">
+            <button class="primary-btn" id="findBtn">
+              ✦ ابتكر وصفاتي بالذكاء الاصطناعي</button
+            ><button class="chip" id="clearBtn">مسح المكونات</button
+            ><span class="small-note" id="apiStatus" role="status"
+              >التوليد الحي يحتاج إعداد خادم ومفتاح API.</span
+            >
+          </div>
+          <details class="api-settings">
+            <summary>إعداد اتصال الذكاء الاصطناعي</summary>
+            <p>
+              أدخل عنوان خادمك الخلفي الذي يستقبل POST بصيغة JSON ويرجع وصفات
+              بصيغة JSON. لا تضع مفتاح API سرياً هنا أو داخل المتصفح.
+            </p>
+            <label for="apiEndpoint">عنوان نقطة الاتصال (Endpoint)</label
+            ><input
+              id="apiEndpoint"
+              type="url"
+              placeholder="http://localhost:3000/api/recipes"
+            /><button class="chip" id="saveEndpoint">
+              حفظ العنوان على هذا الجهاز
+            </button>
+          </details>
+        </section>
+        <section aria-labelledby="resultsTitle">
+          <div class="results-head">
+            <div>
+              <h2 id="resultsTitle">وصفات ممكن تعجبك</h2>
+              <p id="resultDescription">
+                جرّب البحث بالمكونات الموجودة عندك واكتشف أفكار جديدة.
+              </p>
+            </div>
+            <div class="result-count" id="resultCount">6 وصفات مقترحة</div>
+          </div>
+          <div class="recipe-grid" id="recipeGrid"></div>
+        </section>
+      </main>
+      <footer class="footer">
+        لُقمة — أفكار يومية تساعدك تطبخ الموجود وتقلل الهدر.
+      </footer>
+    </div>
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal">
+        <div class="modal-top">
+          <div>
+            <h3 id="modalTitle"></h3>
+            <div class="recipe-meta" id="modalMeta"></div>
+          </div>
+          <button class="close" id="closeModal" aria-label="إغلاق">×</button>
+        </div>
+        <p id="modalDesc"></p>
+        <h4>المكونات</h4>
+        <ul id="modalIngredients"></ul>
+        <h4>طريقة التحضير</h4>
+        <ol id="modalSteps"></ol>
+        <p class="small-note">
+          ملاحظة: قد تحتاج بعض الوصفات إلى أساسيات مثل الملح والزيت والماء.
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
