@@ -15,7 +15,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -62,7 +62,7 @@ app.use(express.static(__dirname));
 // Gemini Retry Handler
 // ==========================================
 
-async function generateWithRetry(ai, request, maxAttempts = 3) {
+async function generateWithRetry(ai, request, maxAttempts = 2) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await ai.models.generateContent(request);
@@ -156,13 +156,7 @@ app.post("/api/recipes", async (req, res) => {
   const maxMinutes = Number.isFinite(Number(body.maxMinutes))
     ? Math.max(1, Math.min(240, Number(body.maxMinutes)))
     : 999;
-
-  const requestedCountRaw = Number(body.numberOfRecipes);
-
-  const requestedCount = Number.isFinite(requestedCountRaw)
-    ? Math.max(5, Math.min(12, Math.round(requestedCountRaw)))
-    : 10;
-
+  const requestedCount = 5;
   const extraLimitRaw = Number(body.maxExtraIngredients);
 
   const maxExtraIngredients = Number.isFinite(extraLimitRaw)
@@ -215,7 +209,10 @@ ${diet}.
 - اجعل available=true فقط للمكونات المتوفرة فعلاً أو أساسيات المطبخ.
 - إذا كان التفضيل نباتياً فلا تستخدم اللحوم أو الأسماك أو الدجاج.
 - لا تتجاوز الوقت المحدد.
-- اكتب مقادير واضحة وخطوات عملية.
+- اجعل وصف كل وصفة مختصراً وواضحاً.
+- استخدم 3 إلى 5 خطوات عملية لكل وصفة.
+- لا تطل في الشرح أو تضف معلومات غير ضرورية.
+- اجعل المقادير محددة ومختصرة.
 - أعد JSON فقط دون Markdown أو نص إضافي.
 `;
 
@@ -236,7 +233,7 @@ ${diet}.
 
       config: {
         responseMimeType: "application/json",
-
+        maxOutputTokens: 3000,
         responseSchema: {
           type: "ARRAY",
 
